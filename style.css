@@ -1,5 +1,5 @@
 /* Mouhamad Mamane — "Giving form".
-   The site is an exhibition in six rooms. Each room is its own page; you walk between them with the
+   The site is an exhibition in six rooms (home, build, research, resume, entries, contact). Each room is its own page; you walk between them with the
    dock at the bottom of the screen, the arrow keys, or a swipe. Every object first appears as a
    construction drawing (a thought) and then resolves into glass (a thing that exists).
    Palette and type from Namu: warm paper, kola, ink, one touch of Sahel orange; DM Sans for words,
@@ -126,6 +126,22 @@ p { margin: 0; }
 @keyframes word { to { opacity: 1; filter: none; transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .js .w { animation: fade .5s linear forwards; filter: none; transform: none; } }
+
+/* ---------------------------------------------------------------- resume: the same quiet lists, a download, and skills */
+.room:has(.resume) { align-content: start; }
+.resume { gap: 26px; }
+.resume > .now { margin-top: 0; }
+.resume-head { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; text-decoration: none; color: var(--ink);
+  font: 500 13px/1 var(--mono); background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 0 1px var(--rule);
+  transition: background-color .4s var(--ui), transform .5s var(--ease); }
+.download:hover { background: var(--paper); transform: translateY(calc(-2px * var(--motion))); }
+.download svg { width: 14px; height: 14px; }
+.skills { margin: 0; border-top: 1px solid var(--rule); }
+.skills > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; padding: 13px 4px; border-bottom: 1px solid var(--rule); }
+.skills dt { align-self: baseline; }
+.skills dd { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+@media (max-width: 560px) { .skills > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------------------------------------------------------------- 05 entries */
 .toc { list-style: none; margin: clamp(26px, 3.2vw, 42px) 0 0; padding: 0; border-top: 1px solid var(--rule); }
