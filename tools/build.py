@@ -31,6 +31,7 @@ ROOMS = [
     ("home", "", "Giving form"),
     ("build", "build/", "Build"),
     ("research", "research/", "Inquiry"),
+    ("resume", "resume/", "On paper"),
     ("entries", "entries/", "Words"),
     ("contact", "contact/", "Say hello"),
 ]
@@ -340,6 +341,19 @@ def research():
 </section>"""
     write("research/index.html", shell("research", 1, "Research · Mouhamad Mamane", "Research by Mouhamad Mamane: Namu AI Lab reports on Zarma and Hausa speech, spoken conversation, multilingual speech synthesis and language models; compressing transformers; a first-place Zindi solution.", main))
 
+def resume():
+    lists = "".join(item_list(label, [(t, where.replace(" ", "\u00a0"), None, when, body) for t, where, when, body in rows]) for label, rows in RESUME)
+    skills = "".join(f'<div><dt class="mono">{escape(g)}</dt><dd>{escape(v)}</dd></div>' for g, v in SKILLS)
+    main = f"""<section class="col resume" aria-labelledby="t">
+  <div class="resume-head">
+    <h1 id="t" class="title">Resume</h1>
+    <a class="download" href="../{RESUME_PDF}" target="_blank" rel="noopener">Download PDF{icon("out")}</a>
+  </div>
+  {lists}
+  <div class="now"><p class="mono">Skills;</p><dl class="skills">{skills}</dl></div>
+</section>"""
+    write("resume/index.html", shell("resume", 1, "Resume · Mouhamad Mamane", "Resume of Mouhamad Mamane: Computer Science & Applied Math at Case Western Reserve University; co-founder and CEO of Namu AI Lab.", main))
+
 def entries():
     toc = "".join(f'<li><a href="{f}"><span class="n">{n}</span><span class="t">{escape(t)}</span><span class="mono">{d} · coming soon</span></a></li>'
                   for n, t, d, f, listed in ENTRIES if listed)
@@ -436,4 +450,4 @@ def not_found():
     write("404.html", shell("404", 0, "Not found · Mouhamad Mamane", "Page not found.", main, head_extra=head))
 
 if __name__ == "__main__":
-    home(); initiatives(); research(); entries(); isca(); contact(); ten_thousand(); not_found()
+    home(); initiatives(); research(); resume(); entries(); isca(); contact(); ten_thousand(); not_found()
