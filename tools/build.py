@@ -31,7 +31,6 @@ ROOMS = [
     ("home", "", "Giving form"),
     ("build", "build/", "Build"),
     ("research", "research/", "Inquiry"),
-    ("resume", "resume/", "On paper"),
     ("entries", "entries/", "Words"),
     ("contact", "contact/", "Say hello"),
 ]
@@ -136,45 +135,6 @@ RESEARCH = [
          body="With a PhD student at Case Western: a PyTorch framework that trains, prunes and benchmarks transformers across 300+ configurations. The best made models up to 70% smaller within 1% of the original accuracy."),
     dict(title="Predicting financial stress", role="1st place, Zindi", href="https://github.com/Mouhamadmm466/FinancialStress_Solution_Zindi", link="github",
          body="First place and $3,000 for predicting which mobile money customers will run short of cash in the next 30 days, from six months of their behaviour."),
-]
-
-# Resume; the same quiet lists as Build and Research, one per section. Rows: (title, where, when, one or two sentences).
-# The PDF in Assets is offered as a download at the top of the room.
-RESUME_PDF = "Assets/Resume%20Mouhamad.pdf"
-RESUME = [
-    ("Education;", [
-        ("B.S. Computer Science & Applied Math", "Case Western Reserve University", "2025 – 2029",
-         "Cleveland, Ohio. Expected graduation May 2029."),
-    ]),
-    ("Experience;", [
-        ("Co-founder, CEO", "Namu AI Lab", "2026 – now",
-         "A research lab for voice AI in the languages of the Sahel: models that hear, speak and translate Hausa, Zarma and French, a metered API with SDKs, and tata, a consented speech collection programme."),
-        ("Research assistant", "Case Western Reserve University", "",
-         "A PyTorch framework that trains, prunes and benchmarks transformers across 300+ configurations; the best made models up to 70% smaller within 1% of the original accuracy."),
-        ("Software engineer intern", "Gabera Software", "summer 2025",
-         "Niamey, Niger. Built and secured a .NET minimal API with role-based authorisation so instructors could retrieve grades for 500+ students."),
-        ("Teaching assistant, Math AA", "United World College", "2024 – 2025",
-         "Freiburg, Germany. Supported 20+ students a week and helped refine course materials around recurring difficulties."),
-        ("President of the student body", "High School of Excellence of Niger", "2022 – 2023",
-         "Represented 200+ students to faculty and government officials, and co-led the school's first mental-health support service."),
-    ]),
-    ("Honours;", [
-        ("Winner, NVIDIA track", "momOS", "",
-         "A voice assistant that runs entirely on an iPhone, with no network and no cloud. Built by a team of four."),
-        ("1st place and $3,000", "Zindi", "",
-         "Predicting which mobile money customers will run short of cash in the next 30 days."),
-        ("Organiser, Science Week", "Niamey, Niger", "high school",
-         "Raised $10,000 and brought more than 1,000 people together around science, technology and peace in the Sahel."),
-    ]),
-    ("Leadership;", [
-        ("Co-lead", "dot*WTF", "now", "A community at Case Western for builders, researchers, artists and hackers."),
-        ("Community lead, Cleveland", "Claude Ambassador", "now", "A community of builders who learn, build and demo with AI."),
-    ]),
-]
-SKILLS = [  # (group, items)
-    ("Languages", "Python, C#, Java, JavaScript, SQL, HTML, CSS"),
-    ("ML & speech", "PyTorch, TensorFlow, Transformers, speech recognition, synthesis and translation"),
-    ("Software", ".NET, Blazor, React, Next.js, SQL Server, Git"),
 ]
 
 ENTRIES = [  # (number, title, date, file, listed)
@@ -341,19 +301,6 @@ def research():
 </section>"""
     write("research/index.html", shell("research", 1, "Research · Mouhamad Mamane", "Research by Mouhamad Mamane: Namu AI Lab reports on Zarma and Hausa speech, spoken conversation, multilingual speech synthesis and language models; compressing transformers; a first-place Zindi solution.", main))
 
-def resume():
-    lists = "".join(item_list(label, [(t, where.replace(" ", "\u00a0"), None, when, body) for t, where, when, body in rows]) for label, rows in RESUME)
-    skills = "".join(f'<div><dt class="mono">{escape(g)}</dt><dd>{escape(v)}</dd></div>' for g, v in SKILLS)
-    main = f"""<section class="col resume" aria-labelledby="t">
-  <div class="resume-head">
-    <h1 id="t" class="title">Resume</h1>
-    <a class="download" href="../{RESUME_PDF}" target="_blank" rel="noopener">Download PDF{icon("out")}</a>
-  </div>
-  {lists}
-  <div class="now"><p class="mono">Skills;</p><dl class="skills">{skills}</dl></div>
-</section>"""
-    write("resume/index.html", shell("resume", 1, "Resume · Mouhamad Mamane", "Resume of Mouhamad Mamane: Computer Science & Applied Math at Case Western Reserve University; co-founder and CEO of Namu AI Lab.", main))
-
 def entries():
     toc = "".join(f'<li><a href="{f}"><span class="n">{n}</span><span class="t">{escape(t)}</span><span class="mono">{d} · coming soon</span></a></li>'
                   for n, t, d, f, listed in ENTRIES if listed)
@@ -450,4 +397,4 @@ def not_found():
     write("404.html", shell("404", 0, "Not found · Mouhamad Mamane", "Page not found.", main, head_extra=head))
 
 if __name__ == "__main__":
-    home(); initiatives(); research(); resume(); entries(); isca(); contact(); ten_thousand(); not_found()
+    home(); initiatives(); research(); entries(); isca(); contact(); ten_thousand(); not_found()
