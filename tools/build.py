@@ -26,12 +26,15 @@ SOCIALS = [
     ("Instagram", "https://www.instagram.com/mouhamad_mm", "instagram"),
 ]
 
+# Entries are hidden until the first one is written: set this to True and run the build to bring the room back.
+SHOW_ENTRIES = False
+
 # The floor plan: (key, path, room name shown in the corner)
 ROOMS = [
     ("home", "", "Giving form"),
     ("build", "build/", "Build"),
     ("research", "research/", "Inquiry"),
-    ("entries", "entries/", "Words"),
+    *([("entries", "entries/", "Words")] if SHOW_ENTRIES else []),
     ("contact", "contact/", "Say hello"),
 ]
 
@@ -385,10 +388,14 @@ def not_found():
     "/entry-01": "entries/entry-01.html", "/entry-02": "entries/entry-02.html", "/entry-03": "entries/entry-03.html",
     "/writing-01": "entries/entry-01.html", "/writing-02": "entries/entry-02.html", "/writing-03": "entries/entry-03.html",
     "/writings/writing-01.html": "entries/entry-01.html", "/writings/writing-02.html": "entries/entry-02.html", "/writings/writing-03.html": "entries/entry-03.html" };
+  if (!__ENTRIES__) {  // entries are hidden: every old writing or entry link goes home
+    for (var k in map) if (map[k].indexOf("entries/") === 0) map[k] = "";
+    if (route === "/entries" || route.indexOf("/entries/") === 0 || route.indexOf("/writings/") === 0) route = "/momo";
+  }
   if (route in map) location.replace(base + map[route] + location.search + location.hash);
 })();
 </script>
-"""
+""".replace("__ENTRIES__", "true" if SHOW_ENTRIES else "false")
     main = f"""<section class="col" aria-labelledby="t">
   <p class="mono">404</p>
   <h1 id="t" class="title">This room doesn't exist. Not yet, anyway.</h1>
@@ -397,4 +404,9 @@ def not_found():
     write("404.html", shell("404", 0, "Not found · Mouhamad Mamane", "Page not found.", main, head_extra=head))
 
 if __name__ == "__main__":
-    home(); initiatives(); research(); entries(); isca(); contact(); ten_thousand(); not_found()
+    home(); initiatives(); research(); isca(); contact(); ten_thousand(); not_found()
+    if SHOW_ENTRIES:
+        entries()
+    else:  # take the generated entry pages down; old links land on the 404 page, which sends them home
+        import shutil
+        shutil.rmtree(ROOT / "entries", ignore_errors=True)

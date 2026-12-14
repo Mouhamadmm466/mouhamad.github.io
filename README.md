@@ -1,6 +1,6 @@
 # mouhamad.github.io
 
-My personal website: five pages (home, build, research, entries, contact). Each is its own page; you walk between them with the dock at the bottom of the
+My personal website: four pages (home, build, research, contact). Each is its own page; you walk between them with the dock at the bottom of the
 screen, the ← → arrow keys, or a swipe on a phone. Calm and text-first: Namu's warm palette, DM Sans,
 small mono labels, one still warm background, light by default.
 
@@ -19,7 +19,7 @@ That rewrites every page. Edits made directly to the generated HTML are overwrit
 
 - **Styles:** `style.css`. **Behaviour** (walking between rooms, dock, theme, copy email, videos): `script.js`.
 - **10000+ videos:** paste YouTube links into `VIDEO_URLS` in `tools/build.py`.
-- **Writing:** entries are listed in `ENTRIES`.
+- **Writing:** entries are listed in `ENTRIES`. The Entries page is hidden for now; set `SHOW_ENTRIES = True` in `tools/build.py` and rebuild to bring it back.
 
 ## Preview locally
 
